@@ -1,0 +1,368 @@
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Women, in Costume</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Righteous&family=Josefin+Sans:ital,wght@0,500;0,600;0,700;1,600&family=VT323&family=Caveat:wght@600&display=swap">
+<style>
+/* Layout: two photographed shots of a real room (warm "loading" shot, then the blue shot). The essay is projected onto the photographed TV screen; tuning in pushes the camera into the screen, where text is auto-fitted with no scrolling. */
+:root{
+  --night:#05060a;
+  --yellow:#f6b81c;   /* 1970s title yellow */
+  --phos:#f3f5f7;
+  --title:"Righteous","Avenir Next",Futura,sans-serif;
+  --body:"Josefin Sans","Futura","Century Gothic",sans-serif;
+  --osd:"VT323","Courier New",monospace;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--phos);font-family:var(--body);overflow:hidden;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+
+/* ---------- the set: photographs scaled to cover the window ---------- */
+.stage{position:fixed;inset:0;overflow:hidden;background:var(--night)}
+.shot{position:absolute;left:50%;top:50%;width:max(100vw,calc(100vh*1.7778));aspect-ratio:16/9;transform-origin:0 0;container-type:inline-size;
+  transition:transform 1.2s cubic-bezier(.65,0,.25,1),opacity 1.4s ease}
+.shot>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.06) saturate(1.08) blur(.35px)}
+.shot::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(85% 85% at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
+#loadingShot{z-index:2}
+#roomShot{z-index:1}
+.stage.ready #loadingShot{opacity:0;pointer-events:none}
+.loadfill{position:absolute;left:47.5%;top:42.6%;height:2.2%;width:0;background:#9fe36c;box-shadow:0 0 8px #9fe36c;border-radius:2px;mix-blend-mode:screen;
+  animation:load 2.4s ease-in-out forwards}
+@keyframes load{to{width:13%}}
+
+/* screen mapped onto the blue shot's TV */
+.glass{position:absolute;left:33.1%;top:25.2%;width:29.25%;height:38.1%;border-radius:4.5%/6.5%;overflow:hidden;background:#04060a;container-type:size;
+  box-shadow:0 0 40px rgba(70,130,255,.5),0 0 2px #000}
+/* Cohen's photographs hung as posters, dimmed to the room's light; clipped where the TV stands in front */
+.poster{position:absolute;top:0;height:22.2%;overflow:hidden}
+.poster img{width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(.85) contrast(1.05) hue-rotate(-8deg)}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,30,80,.35),rgba(10,15,40,.15));mix-blend-mode:multiply}
+.poster.l{left:26.56%;width:17.45%;clip-path:polygon(0 0,100% 0,100% 87%,11% 87%,11% 100%,0 100%)}
+.poster.r{left:55.47%;width:17.19%;clip-path:polygon(0 0,100% 0,100% 100%,65.2% 100%,65.2% 87%,0 87%)}
+.poster.r img{filter:brightness(.36) saturate(.8) contrast(1.05)}
+/* Previous / Next as physical buttons on the TV's lower bezel */
+.tvbtns{position:absolute;left:51.6%;top:66.1%;display:flex;gap:.45cqw;z-index:3}
+.tvb{width:4.6cqw;font-family:var(--body);font-weight:700;font-size:.5cqw;letter-spacing:.18em;color:rgba(150,180,235,.55);
+  background:linear-gradient(rgba(70,110,200,.10),rgba(255,150,60,.06));border:.04cqw solid rgba(150,180,235,.14);border-radius:.14cqw;padding:.3cqw 0 .22cqw;cursor:pointer;
+  box-shadow:0 .08cqw 0 rgba(0,0,0,.45),inset 0 .05cqw 0 rgba(255,255,255,.05);text-shadow:0 0 .3cqw rgba(90,140,255,.35)}
+.tvb:hover{color:rgba(246,184,28,.85);border-color:rgba(246,184,28,.3);background:linear-gradient(rgba(70,110,200,.14),rgba(255,150,60,.12))}
+.tvb:active{transform:translateY(.08cqw);box-shadow:0 .04cqw 0 #000}
+.tvb:focus-visible{outline:.15cqw solid var(--yellow);outline-offset:.15cqw}
+.tvled{position:absolute;left:64.7%;top:67%;width:.32cqw;aspect-ratio:1;border-radius:50%;background:#ff3b30;box-shadow:0 0 .5cqw #ff3b30}
+.content{position:absolute;inset:0;z-index:2;overflow:hidden;padding:7cqh 7.5cqw;line-height:1.45;font-size:16px;
+  text-shadow:1px 0 rgba(255,40,80,.4),-1px 0 rgba(40,200,255,.4),0 0 9px rgba(255,255,255,.2)}
+.content.scroll{overflow-y:auto}
+.content.edge{padding:0}
+.content:focus-visible{outline:2px solid rgba(255,255,255,.5);outline-offset:-6px}
+.content.on{animation:poweron .8s ease-out both}
+@keyframes poweron{0%{transform:scaleY(.004) scaleX(.6);filter:brightness(6)}45%{transform:scaleY(.004);filter:brightness(4)}100%{transform:none;filter:none}}
+.ov{position:absolute;inset:0;pointer-events:none}
+.scan{z-index:5;background:repeating-linear-gradient(180deg,rgba(0,0,0,.24) 0 1px,transparent 1px 3px)}
+.roll{z-index:5;height:22%;background:linear-gradient(180deg,transparent,rgba(255,255,255,.05) 50%,transparent);animation:roll 7s linear infinite}
+@keyframes roll{from{transform:translateY(-30%)}to{transform:translateY(480%)}}
+.vig{z-index:6;box-shadow:inset 0 0 9cqw rgba(0,0,0,.8),inset 0 0 2cqw rgba(0,0,0,.6)}
+.glare{z-index:7;background:radial-gradient(60% 40% at 25% 12%,rgba(255,255,255,.09),transparent 70%)}
+.flick{z-index:4;background:rgba(60,125,255,.05);animation:flick 4s steps(1) infinite}
+@keyframes flick{0%,100%{opacity:.6}23%{opacity:1}24%{opacity:.4}61%{opacity:.9}62%{opacity:.5}}
+canvas.noise{position:absolute;inset:0;width:100%;height:100%;z-index:3;opacity:.08;pointer-events:none;mix-blend-mode:screen}
+canvas.noise.burst{opacity:.95;mix-blend-mode:normal}
+.osdn{position:absolute;top:5cqh;right:6cqw;z-index:8;font-family:var(--osd);font-size:6cqh;color:#fff;
+  text-shadow:2px 0 rgba(255,40,80,.6),-2px 0 rgba(40,200,255,.6),0 0 8px #fff;opacity:0;transition:opacity .25s;pointer-events:none}
+.osdn.show{opacity:1}
+
+/* screen typography */
+.eyebrow{font-family:var(--osd);font-size:1.15em;letter-spacing:.14em;color:#d8e6ff;margin:0 0 .25em}
+.h{font-family:var(--title);font-weight:400;color:var(--yellow);font-size:1.85em;line-height:.98;margin:0 0 .5em;text-wrap:balance;
+  text-shadow:.06em .06em 0 #2a1b05,0 0 14px rgba(246,184,28,.35)}
+.big-q{font-family:var(--title);color:var(--yellow);font-size:2.6em;line-height:1;margin:.1em 0 .45em;text-wrap:balance;text-shadow:.06em .06em 0 #2a1b05}
+.full p{font-weight:500;margin:0 0 .7em}
+.full p:last-child{margin-bottom:0}
+.pager{display:flex;gap:.8em;margin-top:1em}
+.reader h3{font-family:var(--title);font-weight:400;color:var(--yellow);font-size:1.45em;line-height:1.05;margin:1.4em 0 .5em;text-shadow:.06em .06em 0 #2a1b05}
+.reader h3:first-child{margin-top:0;font-size:2em}
+.reader h4{font-family:var(--osd);font-weight:400;font-size:1.2em;letter-spacing:.1em;color:#d8e6ff;margin:1.1em 0 .3em}
+.reader .src p{font-size:.92em;margin:0 0 .4em}
+.content.scroll{scrollbar-width:thin;scrollbar-color:rgba(246,184,28,.6) transparent}
+.full strong{font-weight:700;color:#fff}
+.btn{font-family:var(--body);font-weight:700;font-size:.75em;letter-spacing:.14em;text-transform:uppercase;color:#130d03;background:var(--yellow);border:0;
+  padding:.55em 1em .4em;cursor:pointer;text-shadow:none;box-shadow:3px 0 rgba(255,40,80,.5),-3px 0 rgba(40,200,255,.5)}
+.btn:hover{background:#ffd04a}.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* full-screen plates */
+.plates{position:absolute;inset:0;display:flex;gap:1.2cqw;background:#000}
+.plates figure{position:relative;flex:1;margin:0;min-width:0}
+.plates img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:url(#rgb) saturate(1.22) contrast(1.1) brightness(1.04)}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:2.6cqh 4cqw 3cqh;background:linear-gradient(transparent,rgba(0,0,0,.8));
+  font-family:var(--osd);font-size:4.4cqh;letter-spacing:.08em;line-height:1.05;color:#fff;text-shadow:2px 0 rgba(255,40,80,.6),-2px 0 rgba(40,200,255,.6)}
+.cap b{display:block;font-family:var(--title);font-weight:400;color:var(--yellow);font-size:1.6em;letter-spacing:0;text-shadow:.06em .06em 0 #2a1b05}
+
+.title-card{position:absolute;inset:0;cursor:pointer}
+.title-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:url(#rgb) saturate(1.3) contrast(1.15) brightness(1.05) blur(.3px)}
+.sub{position:absolute;left:0;right:0;top:7cqh;text-align:center;font-family:var(--body);font-weight:700;font-size:3.4cqh;color:#1a1008;letter-spacing:.4em;text-shadow:none}
+.tune{position:absolute;left:0;right:0;bottom:8cqh;text-align:center;font-family:var(--osd);font-size:6.5cqh;color:#fff;letter-spacing:.12em;
+  text-shadow:2px 0 rgba(255,40,80,.7),-2px 0 rgba(40,200,255,.7),0 0 6px #000,0 0 14px #000;animation:blink 1.2s steps(1) infinite}
+@keyframes blink{50%{opacity:.15}}
+.cred{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.4em}
+.cred p{margin:0;font-weight:600;font-size:1.3em}
+.cred .h{font-size:2.6em;margin:.1em 0 .2em}
+.credits{text-align:center;animation:credits 30s linear infinite}
+@keyframes credits{from{transform:translateY(70cqh)}to{transform:translateY(-110%)}}
+.credits p{font-weight:600;margin:0 0 .8em}
+
+/* ---------- controls ---------- */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.nav{display:grid;grid-template-columns:repeat(2,7.4em);gap:8px}
+.ctrl{font-family:var(--title);font-size:12px;letter-spacing:.08em;color:#f2e9d8;background:rgba(20,18,16,.78);border:1px solid rgba(246,184,28,.45);
+  border-radius:999px;padding:.5em 0 .45em;cursor:pointer;backdrop-filter:blur(4px)}
+.ctrl:hover{background:rgba(246,184,28,.92);color:#140d02}
+.ctrl:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+/* channel guide: a slim tuner strip, numbers only, the current channel named */
+.guide{display:flex;align-items:center;gap:14px;transition:opacity .4s;padding:7px 14px;border-radius:999px;
+  background:rgba(8,9,12,.62);border:1px solid rgba(255,255,255,.07);backdrop-filter:blur(6px)}
+.now{font-family:var(--title);font-size:13px;color:var(--yellow);min-width:11em;text-align:right;letter-spacing:.02em}
+.ticks{display:flex;gap:3px}
+.ticks button{font-family:var(--osd);font-size:15px;line-height:1;color:#5d6371;background:none;border:0;border-bottom:2px solid transparent;
+  padding:3px 4px 2px;cursor:pointer}
+.ticks button:hover{color:#dfe5ef}
+.ticks button[aria-current="true"]{color:var(--yellow);border-bottom-color:var(--yellow)}
+.ticks button:focus-visible{outline:1px solid #fff}
+@media (max-width:640px){.now{display:none}.ticks button{font-size:13px;padding:3px 2px}}
+.stage:not(.ready)~.dock{opacity:0;pointer-events:none}
+.dock{transition:opacity .6s}
+
+@media (prefers-reduced-motion:reduce){.roll,.flick,.tune,.credits,.content.on,.loadfill{animation:none}.shot{transition:none}canvas.noise{display:none}}
+/* text cannot be selected or copied */
+body,.content,.content *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img{-webkit-user-drag:none}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rgb" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
+    <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/>
+    <feOffset in="r" dx="2" result="r2"/>
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/>
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/>
+    <feOffset in="b" dx="-2" result="b2"/>
+    <feBlend in="r2" in2="g" mode="screen" result="rg"/>
+    <feBlend in="rg" in2="b2" mode="screen"/>
+  </filter>
+</svg>
+
+<div class="stage" id="stage">
+  <div class="shot" id="roomShot">
+    <img class="bg" src="img/room.jpg" alt="A dark room at night: a black CRT television on a wooden cabinet, lit blue by its own screen, with a lamp, bookshelves, plants and a rainy window.">
+    <div class="poster l" aria-hidden="true"><img src="img/charlotte.jpg" alt=""></div>
+    <div class="poster r" aria-hidden="true"><img src="img/georgia-may.jpg" alt=""></div>
+    <div class="tvbtns">
+      <button class="tvb" id="prev">◀ PREV</button>
+      <button class="tvb" id="next">NEXT ▶</button>
+    </div>
+    <span class="tvled" aria-hidden="true"></span>
+    <div class="glass" id="glass">
+      <div class="content" id="content" tabindex="0" aria-live="polite"></div>
+      <canvas class="noise" id="noise" aria-hidden="true"></canvas>
+      <div class="ov flick" aria-hidden="true"></div>
+      <div class="ov scan" aria-hidden="true"></div>
+      <div class="ov roll" aria-hidden="true"></div>
+      <div class="ov vig" aria-hidden="true"></div>
+      <div class="ov glare" aria-hidden="true"></div>
+      <div class="osdn" id="osd" aria-hidden="true">CH 01</div>
+    </div>
+  </div>
+</div>
+
+<div class="dock" id="dock">
+  <nav class="guide" id="guide" aria-label="Channel guide"></nav>
+</div>
+
+<script>
+const PLATES={
+  georgia:{src:"img/georgia-may.jpg",name:"Georgia May",place:"NORTH HOLLYWOOD, LOS ANGELES",alt:"Georgia May, North Hollywood, Los Angeles: a woman in a blonde wig and pink swimsuit pulled aside over one breast, lounging on a wire chair by a pool while a second woman holds a pool net behind her."},
+  charlotte:{src:"img/charlotte.jpg",name:"Charlotte",place:"EAST LOS ANGELES, CALIFORNIA",alt:"Charlotte, East Los Angeles, California: a pageant contestant in a purple sequinned leotard and oversized bow, one breast exposed, before a table of women judges."},
+  nadia:{src:"img/nadia.jpg",name:"Nadia",place:"NORTH HOLLYWOOD, LOS ANGELES",alt:"Nadia, North Hollywood, Los Angeles: Cohen photographed from below, topless in a curly wig and red briefs, a cigarette raised and a plane overhead."}
+};
+const plateFig=k=>`<figure><img src="${PLATES[k].src}" alt="${PLATES[k].alt}"><div class="cap"><b>${PLATES[k].name}</b>${PLATES[k].place}</div></figure>`;
+
+const CH=[
+{name:"Cover",title:true},
+{name:"Charlotte",plates:["charlotte"]},
+{name:"Introduction",eyebrow:"INTRODUCTION",head:"Whose fantasy?",
+ lede:`Wigs, backyard pools and sequined leotards: <em>Women</em> (2020) restages 1960s and 1970s America, an era that reduced women to housewife or pin-up, and whose way of looking Laura Mulvey named the “male gaze”. In <em>Charlotte</em>, the pageant returns, except that one breast has escaped the leotard. Cohen insists her world shares none of our “beauty norms”. A woman in control, or one more body offered to the judges’ table?`,
+ full:[`Nadia Lee Cohen's <em>Women</em> (2020) belongs to an era that ended long before she was born. Bouffant wigs, backyard pools and bright sequined leotards recall the America of the 1960s and 70s. It was the era of consumer capitalism and mass television culture which was responsible for engineering a rigid and highly visible template for womanhood. As Betty Friedan observed in <em>The Feminine Mystique</em> (1963), women were funneled into narrow domestic and decorative archetypes, first institutionalised by “Home Economics” programs which systemised housekeeping and femininity as a woman’s primary vocation. The role of a woman could be reduced to two roles: a manicured, suburban housewife surrounded by pastel kitchens, or the pin-up, beauty pageant contestant whose worth was defined by a panel of judges. By the 1970s, cinema’s sexual revolution and exploitation was able to further commodify this image, by turning hyper-femininity into a lucrative visual spectacle, for which Laura Mulvey coined the term “male gaze” in 1975. Clothing and beauty rituals were the primary instruments of shaping the female body into a compliant and decorative silhouette: bullet bras, fake lashes and girdles served as scaffolding. Half a century later, Nadia Lee Cohen revived this uniform. In <em>Charlotte, East Los Angeles, California</em>, the pageant returns intact with vibrant leotards, exaggerated bows and a table of judges, except one breast has escaped that leotard. Yet Cohen insists that “Women” “doesn't reside in the world we live in, nor does it share the same politics, beauty norms or values.” The example of Charlotte can be read as a woman in full control, or as one more body offered to the judges’ table. Behind both readings lies a further question: whose fantasy of womanhood is actually on display?`]},
+{name:"Definitions",eyebrow:"DEFINITIONS",head:"Costume, not clothing",
+ lede:`One hundred staged portraits, six years, “make up, wigs and costume”. Where fashion dresses a person, costume dresses a role: each sitter has an “assigned character”, and chooses for herself what it means to feel “unclothed”. Objectification, after Mulvey: women “simultaneously looked at and displayed”.`,
+ full:[`<em>Women</em> compiles 100 staged portraits made by Cohen over 6 years, each character appearing in varying states of undress, described as “assuming a character” with the use of “make up, wigs and costume”. In this case, “Costume” must be distinguished from that of clothing. Where fashion dresses a person, costume dresses a role. During the sourcing stage for the book’s clothing, Cohen was told she needed costume rather than fashion and within the book’s introduction, she refers to each portrait as an “assigned character”. Cohen describes the portraits as empowerment. Her subjects “are not weak, they feel empowered and, in turn, empower”, since each woman decides for herself what it means to feel “unclothed”. Finally, “Objectification” is understood here through Mulvey, as women who are “simultaneously looked at and displayed”. To be objectified is to be reduced to a passive spectacle by a gaze which is rooted in visual habits rather than the actual identity of the person behind the lens. Whether these meanings can coexist is a problem at the heart of <em>Women</em>.`]},
+{name:"The Dilemma",eyebrow:"THE DILEMMA",head:"The dilemma",big:`Female control, or a new form of objectification?`,
+ lede:`The women choose how much to show, wear their costumes willingly, and are photographed by a woman who stands among them. Yet the costumes and the poses are decided by Cohen.`,
+ full:[`Two problems arise from the book. On one hand, the women of <em>Women</em> seem to display control over how they are presented: they choose how much of their body to show, they wear their costumes willingly, and the camera is held by a woman who also places herself among them. On the other hand, the costumes and the poses are decided by Cohen, so the women may be simply acting out a fantasy that belongs to her rather than to themselves. This resembles the 1960s when women were taught to perform for the camera. We are thus faced with a dilemma. <strong>Should we view <em>Women</em> as a series displaying female control, then failing to explain why its women frequently appear passive, styled and judged, or should we read it as a new form of objectification, then failing to explain the presence of a woman behind the camera?</strong>`]},
+{name:"Georgia May",plates:["georgia"]},
+{name:"Chosen Nudity",eyebrow:"ADMITTEDLY…",head:"Nudity as a choice",
+ lede:`Each woman decides what “unclothed” means. Georgia May lounges by the pool, unbothered, her swimsuit pulled aside. Even the pool cleaner, a role usually imagined as a man, is a woman. Cleared of male presence, the nudity looks like hers to choose.`,
+ full:[`Admittedly, several features of <em>Women</em> seem to work against the traditional objectification of the female body.`,`The first example is that the nudity in the book is chosen rather than imposed. In Cohen’s introduction, she explains that “the level of nudity is determined by whatever the individual personally believes it is to feel ‘unclothed’”, leaving the decision to each woman. In an interview with <em>Wonderland</em> Magazine, 2015, Nadia Lee Cohen calls it post-feminism, “women taking control of their own self-image rather than being objectified by men”. The photograph <em>Georgia May, North Hollywood, Los Angeles</em>, presents this idea clearly. Seated by a pool, the woman wearing a vivid pink swimsuit appears to be unbothered by the camera, relaxed and content with the sun. Her costume is pulled aside over one breast, yet she does not seem to care about adjusting it. The female figure in the background is supporting this. The pool cleaner: a role which is usually imagined as a man whose presence might make a woman uncomfortable, is now seen as another woman. Thus, cleared of any male presence, the woman sits more at ease. Therefore nudity is presented as a choice that belongs to the woman in the photograph.`]},
+{name:"Costume as Performance",eyebrow:"ADMITTEDLY…",head:"Costume as performance",
+ lede:`An oversized bow, a child’s sign on an adult body, and no pageant smile: the costume shows itself as a costume. Cohen joins her sitters in <em>Nadia</em>, topless in a curly wig. For <em>Vogue Italia</em>, she is “overturning the codes that objectify the female body”.`,
+ full:[`Secondly, the use of costume in <em>Women</em> reveals femininity as something that is put on, instead of being natural. In the majority of Nadia Lee Cohen’s work, the subject's appearance is “disguised or exaggerated”, whether through prosthetics or makeup, which endorses the idea that they are transforming into a character. <em>Charlotte, East Los Angeles, California</em>, shows this most clearly not just through the retro 1960s style leotard, but mainly through the exaggerated and oversized bow on the head. The bow is a strong trigger for childhood and young girl innocence, and placed on an adult woman at this scale seems like a fairly intentional sign pointing to this. Charlotte’s expression is not that of the typical pageant girls with a bright smile, making it clear the costume is therefore a costume, and the femininity it is supposed to represent is now a performance. This is the same case when Nadia features herself in her own book. In <em>Nadia, North Hollywood, Los Angeles</em>, she is photographed topless, with a curly wig from below. By undressing like one of the 100 subjects of the book, she is sharing their position from in front of the camera instead of just hiding behind it, which some may say is an act of solidarity. In the foreword written by Alessia Glaviano, the Visual Director of <em>Vogue Italia</em>, she places Cohen among the artists who are “overturning the codes that objectify the female body”. Therefore we are able to say that in <em>Women</em>, the costumes are a step towards denaturalising femininity and are a deliberate performance that Cohen and her subjects consciously inhabit on their terms.`]},
+{name:"Nadia",plates:["nadia"]},
+{name:"Assigned Characters",eyebrow:"HOWEVER…",head:"Assigned characters",
+ lede:`The women choose how much to reveal, not who they become: the character is “assigned”. Essex glamour, Lynch and Hitchcock, Los Angeles as “a movie set”. If Cohen stays recognisable in disguise, perhaps all hundred women are versions of her.`,
+ full:[`However, the presence of a woman behind the camera does not automatically remove the gaze. As argued by Mulvey, the gaze “projects its phantasy on to the female figure which is styled accordingly”, and in <em>Women</em>, the styling is not decided by the one being photographed.`,`The same sentence from Cohen’s introduction that grants women their liberty also limits it: “Regardless of their assigned character, the level of nudity is determined by whatever the individual personally believes it is to feel ‘unclothed’.” Yet the character itself is still assigned. The costume was decided by Cohen and the captions keep each woman's real name and location, yet the photograph shows someone else, a character. Cohen grew up in Essex, England surrounded by the glamour of the local mothers in her county; she was also shaped by the Hollywood cinema of David Lynch and Alfred Hitchcock, and she later described moving to Los Angeles as feeling like “being dropped on a movie set”. This book, <em>Women</em>, which she calls “film stills from movies that don’t exist”, could therefore be seen as films she grew up imagining. From this, <em>Nadia, North Hollywood, Los Angeles</em> can be read in a slightly different way. If Cohen remains recognisable beneath her disguise, the other 99 women dressed in the same retro silhouette with exaggerated makeup, may be an extension of her own image. Thus <em>Women</em> becomes less of a collective anthology than a multiplied self-portrait.`]},
+{name:"Georgia May & Charlotte",plates:["georgia","charlotte"]},
+{name:"Designed to Slip",eyebrow:"HOWEVER…",head:"Designed to slip",
+ lede:`The same slipped garment, on two women in two costumes: the exposure is styled, “coded for strong visual and erotic impact”. Women judge Charlotte; a woman watches Georgia May. Codes overturned, or simply restyled?`,
+ full:[`The second limit lies within the clothing. In both portraits of <em>Georgia May</em> and <em>Charlotte</em>, a single breast is emerging from the garment which has been pulled to the side. When the same detail appears on two different women in two different costumes, it seems like a deliberate part of the styling. The nudity is a part of the styling with the appearance being intentionally “coded for strong visual and erotic impact”, in Mulvey’s words. By reassessing this, we can notice that for <em>Charlotte</em>, the contestant is assessed by a table of judges who are women, proving that the gaze does not need a man to operate. Then for <em>Georgia May</em>, the limp arm, open legs and partially squinted eyes that appear relaxed can also be received as being passive and arranged, somewhat similar to a posed doll. Behind Georgia May, the woman holding the pool net is turned to face her. In both images, there is always a woman observing a woman. When <em>Vogue Italia</em>, a magazine which was responsible for building the very same codes it is describing, presents Nadia Lee Cohen as someone who overturns the codes that objectify the female body, it is worth asking whether these codes are truly being overturned or simply restyled. We can argue that the clothing in <em>Women</em> may ultimately be dressing the body for the gaze.`]},
+{name:"Conclusion",eyebrow:"CONCLUSION",head:"A self-portrait, multiplied",
+ lede:`Conventional in its codes. Transgressive in the way it is worn. Ambiguous in its effect, exposing the gaze while staging it once more. Whose fantasy of womanhood is on display? Perhaps less theirs than hers.`,
+ full:[`In conclusion, <em>Women</em> reveals femininity as something put on. The women in each portrait choose how much of themselves to show, and the clothing exposes the codes of the 1960s and 1970s as a costume. Yet this freedom still operates within the roles that Cohen assigns, and the clothing that seems to liberate the body is also arranged for the camera. Cohen's use of clothing, or rather costume, is therefore a mix: conventional in its codes, transgressive in the way it is worn, and ultimately ambiguous in its effect, exposing the gaze while staging it once more. The resemblance between Cohen and her subjects is uncanny. An artist who has said that transformation “is usually in response to something” may be dressing a hundred women in an ideal she pursues herself. The book becomes a self-portrait, multiplied. Whose fantasy of womanhood is on display? Perhaps less theirs than hers.`]},
+{name:"Credits",credits:true},
+{name:"Full Essay",reader:true}
+];
+
+const CREDITS=`<div class="credits"><p class="eyebrow">END CREDITS</p>
+<p class="h" style="font-size:1.6em">Women, in Costume</p>
+<p>Culture &amp; Identities class</p>
+<p>Images: Nadia Lee Cohen, <em>Women</em>, IDEA, 2020<br><em>Georgia May</em> · <em>Charlotte</em> · <em>Nadia</em></p>
+<p>Cohen, N. L. <em>Women</em>. IDEA, 2020. Introduction, and foreword by Alessia Glaviano, Visual Director, <em>Vogue Italia</em></p>
+<p>Mulvey, L. “Visual Pleasure and Narrative Cinema.” <em>Screen</em>, 1975</p>
+<p>Friedan, B. <em>The Feminine Mystique</em>. 1963</p>
+<p><em>AnOther</em>, T. Stansfield, 2020 · <em>Dazed</em>, 2024 · <em>Hypebeast</em>, 2022</p>
+<p><em>Numéro</em>, M. Jacquet, 2021 · <em>System</em>, no. 24, D. Owen</p>
+<p><em>W Magazine</em>, K. Munzenrieder, 2024 · <em>Wonderland</em>, B. McCord, 2015</p>
+<p class="eyebrow">END OF TRANSMISSION</p></div>`;
+const SOURCES=`<h3>Sources</h3><div class="src">
+<p>Cohen, N. L. <em>Women</em>. IDEA, 2020. Introduction, and foreword by Alessia Glaviano, Visual Director, <em>Vogue Italia</em>.</p>
+<p>Mulvey, L. “Visual Pleasure and Narrative Cinema.” <em>Screen</em>, 1975.</p>
+<p>Friedan, B. <em>The Feminine Mystique</em>. 1963.</p>
+<p><em>AnOther</em>, T. Stansfield, 9 December 2020.</p>
+<p><em>Dazed</em>, “Nadia Lee Cohen on pirating her cult photo book”, April 2024.</p>
+<p><em>Hypebeast</em>, “Through the Lens: Nadia Lee Cohen”, August 2022.</p>
+<p><em>Numéro</em>, M. Jacquet, April 2021.</p>
+<p><em>System</em>, no. 24, interview by D. Owen.</p>
+<p><em>W Magazine</em>, K. Munzenrieder, October 2024.</p>
+<p><em>Wonderland</em>, B. McCord, November 2015.</p></div>`;
+
+const $=id=>document.getElementById(id);
+const content=$('content'),osd=$('osd'),guide=$('guide'),noise=$('noise'),stage=$('stage'),room=$('roomShot'),glass=$('glass'),dock=$('dock');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ch=0,full=false,osdT,zoom=1;
+const pad=n=>String(n).padStart(2,'0');
+
+const now=document.createElement('span');now.className='now';now.setAttribute('aria-live','polite');
+const ticks=document.createElement('div');ticks.className='ticks';guide.append(now,ticks);
+CH.forEach((c,i)=>{const b=document.createElement('button');b.textContent=pad(i+1);b.title=c.name;b.setAttribute('aria-label','Channel '+(i+1)+': '+c.name);
+  b.onclick=()=>tune(i);ticks.appendChild(b)});
+
+/* camera: wide on the cover, pushed into the screen on every other channel */
+function baseT(el){ /* centre the shot in the window */
+  const w=el.offsetWidth,h=el.offsetHeight;return {x:-w/2,y:-h/2,w,h};
+}
+function camera(animate){
+  room.style.transition=animate?'':'none';
+  const b=baseT(room);let t=`translate(${b.x}px,${b.y}px)`;zoom=1;
+  if(ch!==0){ /* frame the whole TV, bezel buttons included */
+    const gx=b.w*.288,gy=b.h*.199,gw=b.w*.3786,gh=b.h*.5231;
+    const G=dock.offsetHeight||52,s=Math.min(innerWidth*.96/gw,(innerHeight-G)*.96/gh);
+    const cx=gx+gw/2,cy=gy+gh/2;
+    t=`translate(${-cx*s}px,${-cy*s-G/2}px) scale(${s})`;zoom=s;
+  }
+  room.style.transform=t;
+  document.body.classList.toggle('zoomed',ch!==0);dock.classList.toggle('zoomed',ch!==0);
+  if(!animate){room.offsetWidth;room.style.transition=''}
+}
+
+/* text: the whole paragraph on one screen; if it cannot fit at a readable size, continue on a second page */
+const TARGET=14.5,MIN=11.5;let pages=[],pg=0;
+const over=()=>content.scrollHeight>content.clientHeight+1;
+const tok=h=>h.match(/<[^>]+>|[^<\s]+|\s+/g)||[];
+function track(st,t){if(t[0]!=='<')return;const m=t.match(/^<(\/)?([a-z0-9]+)/i);if(!m)return;
+  if(m[1]){for(let k=st.length-1;k>=0;k--)if(st[k].n===m[2]){st.splice(k,1);break}}else st.push({n:m[2],o:t})}
+function slice(T,a,b,more){const st=[];for(let k=0;k<a;k++)track(st,T[k]);let out=st.map(x=>x.o).join('');
+  for(let k=a;k<b;k++){out+=T[k];track(st,T[k])}if(more)out+='…';return out+st.slice().reverse().map(x=>`</${x.n}>`).join('')}
+function textView(c,body,k,n){
+  return `<p class="eyebrow">CH ${pad(ch+1)} · ${c.eyebrow}${n>1?` · PAGE ${k+1}/${n}`:''}</p>${k===0?`<h2 class="h">${c.head}</h2>`:''}<div class="full">${body}</div>`+
+    (n>1?`<div class="pager">${k>0?'<button class="btn" id="pp">◀ Back</button>':''}${k<n-1?'<button class="btn" id="np">Continue reading ▶</button>':''}</div>`:'');
+}
+function layoutText(c){
+  const all=c.full.map(p=>`<p>${p}</p>`).join(''),z=zoom||1;
+  content.style.fontSize=(TARGET/z)+'px';content.innerHTML=textView(c,all,0,1);
+  if(!over()){pages=[all];return}
+  let lo=MIN/z,hi=TARGET/z;content.style.fontSize=lo+'px';
+  if(!over()){for(let k=0;k<10;k++){const m=(lo+hi)/2;content.style.fontSize=m+'px';if(over())hi=m;else lo=m}
+    content.style.fontSize=lo+'px';content.innerHTML=textView(c,all,0,1);pages=[all];return}
+  const T=tok(all);pages=[];let a=0;
+  while(a<T.length){let x=a+1,y=T.length,best=a+1;
+    while(x<=y){const m=(x+y)>>1;content.innerHTML=textView(c,slice(T,a,m,m<T.length),pages.length,2);if(!over()){best=m;x=m+1}else y=m-1}
+    pages.push(slice(T,a,best,best<T.length));a=best;while(a<T.length&&/^\s+$/.test(T[a]))a++}
+}
+function readerHTML(){
+  const P=i=>CH[i].full.map(p=>`<p>${p}</p>`).join('');
+  return `<div class="full reader"><h3>Women, in Costume</h3><h4>INTRODUCTION</h4>${P(2)}${P(3)}${P(4)}`+
+   `<h3>I) Admittedly, <em>Women</em> seems to free its sitters from the gaze</h3><p>${CH[6].full[0]}</p><h4>A) NUDITY AS A CHOICE</h4><p>${CH[6].full[1]}</p><h4>B) COSTUME AS PERFORMANCE</h4>${P(7)}`+
+   `<h3>II) However, the costume may dress them in Cohen's own fantasy</h3><p>${CH[9].full[0]}</p><h4>A) ASSIGNED CHARACTERS</h4><p>${CH[9].full[1]}</p><h4>B) DESIGNED TO SLIP</h4>${P(11)}`+
+   `<h3>Conclusion</h3>${P(12)}${SOURCES}</div>`;
+}
+
+function render(){
+  const c=CH[ch];content.classList.toggle('edge',!!(c.title||c.plates));content.classList.remove('scroll');content.style.fontSize='';
+  if(c.title){
+    content.innerHTML=`<div class="title-card" id="tc"><img src="img/cover-logo.jpg" alt="The gold cloth cover of Women by Nadia Lee Cohen, with the title in red script"><div class="sub">NADIA LEE COHEN · 2020</div><div class="tune">▶ PRESS NEXT TO TUNE IN</div></div>`;
+    $('tc').onclick=()=>tune(1);
+  }else if(c.plates){
+    content.innerHTML=`<div class="plates">${c.plates.map(plateFig).join('')}</div>`;
+  }else if(c.credits){
+    content.style.fontSize=(13/(zoom||1))+'px';content.innerHTML=CREDITS;
+  }else if(c.reader){
+    content.classList.add('scroll');content.style.fontSize=(14/(zoom||1))+'px';
+    content.innerHTML=`<p class="eyebrow">CH ${pad(ch+1)} · FULL ESSAY · SCROLL TO READ</p>`+readerHTML();
+  }else{
+    layoutText(c);if(pg>=pages.length)pg=0;
+    content.innerHTML=textView(c,pages[pg],pg,pages.length);
+    const pp=$('pp'),np=$('np');
+    if(pp)pp.onclick=()=>{pg--;render();content.focus({preventScroll:true})};
+    if(np)np.onclick=()=>{pg++;render();content.focus({preventScroll:true})};
+  }
+  content.scrollTop=0;
+  osd.textContent='CH '+pad(ch+1);
+  [...ticks.children].forEach((b,i)=>b.setAttribute('aria-current',i===ch));now.textContent=c.name;
+  osd.classList.add('show');clearTimeout(osdT);osdT=setTimeout(()=>osd.classList.remove('show'),1800);
+}
+function tune(i){
+  const n=(i+CH.length)%CH.length;pg=0;const zc=(n===0)!==(ch===0);ch=n;
+  if(zc)camera(!reduce);
+  if(reduce){render();return}
+  burst(300);setTimeout(render,140);
+}
+$('next').onclick=()=>tune(ch+1);
+$('prev').onclick=()=>tune(ch-1);
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight')tune(ch+1);
+  if(e.key==='ArrowLeft')tune(ch-1);
+    if(e.key==='Escape'&&ch!==0)tune(0);
+});
+let rT;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{camera(false);render()},150)});
+
+/* no copying, cutting, dragging or right-click menu */
+['copy','cut','contextmenu','dragstart','selectstart'].forEach(t=>addEventListener(t,e=>e.preventDefault()));
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&/^[acsxpu]$/i.test(e.key))e.preventDefault()});
+
+/* grain + static */
+const ctx=noise.getContext('2d');let burstUntil=0,last=0;
+function draw(t){
+  if(t-last>66){last=t;const w=noise.width=200,h=noise.height=150,img=ctx.createImageData(w,h),d=img.data;
+    for(let i=0;i<d.length;i+=4){const v=Math.random()*255|0;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}
+    ctx.putImageData(img,0,0);noise.classList.toggle('burst',t<burstUntil)}
+  requestAnimationFrame(draw);
+}
+function burst(ms){burstUntil=performance.now()+ms}
+if(!reduce)requestAnimationFrame(draw);
+
+/* start: warm "loading" shot, then cut to the blue room */
+ch=0;try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+camera(false);render();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(CH[ch].full)render()});
+const start=()=>{stage.classList.add('ready');if(!reduce)content.classList.add('on')};
+start();
+</script>
