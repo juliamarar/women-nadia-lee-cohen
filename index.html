@@ -101,6 +101,7 @@ canvas.noise.burst{opacity:.95;mix-blend-mode:normal}
 .title-card{position:absolute;inset:0;cursor:pointer}
 .title-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:url(#rgb) saturate(1.3) contrast(1.15) brightness(1.05) blur(.3px)}
 .sub{position:absolute;left:0;right:0;top:7cqh;text-align:center;font-family:var(--body);font-weight:700;font-size:3.4cqh;color:#1a1008;letter-spacing:.4em;text-shadow:none}
+.by{position:absolute;left:0;right:0;bottom:21cqh;text-align:center;font-family:var(--body);font-weight:700;font-size:3.4cqh;color:#1a1008;letter-spacing:.4em;text-shadow:none}
 .tune{position:absolute;left:0;right:0;bottom:8cqh;text-align:center;font-family:var(--osd);font-size:6.5cqh;color:#fff;letter-spacing:.12em;
   text-shadow:2px 0 rgba(255,40,80,.7),-2px 0 rgba(40,200,255,.7),0 0 6px #000,0 0 14px #000;animation:blink 1.2s steps(1) infinite}
 @keyframes blink{50%{opacity:.15}}
@@ -223,6 +224,7 @@ const CH=[
 
 const CREDITS=`<div class="credits"><p class="eyebrow">END CREDITS</p>
 <p class="h" style="font-size:1.6em">Women, in Costume</p>
+<p>By Julia Marar</p>
 <p>Culture &amp; Identities class</p>
 <p>Images: Nadia Lee Cohen, <em>Women</em>, IDEA, 2020<br><em>Georgia May</em> · <em>Charlotte</em> · <em>Nadia</em></p>
 <p>Cohen, N. L. <em>Women</em>. IDEA, 2020. Introduction, and foreword by Alessia Glaviano, Visual Director, <em>Vogue Italia</em></p>
@@ -308,7 +310,7 @@ function readerHTML(){
 function render(){
   const c=CH[ch];content.classList.toggle('edge',!!(c.title||c.plates));content.classList.remove('scroll');content.style.fontSize='';
   if(c.title){
-    content.innerHTML=`<div class="title-card" id="tc"><img src="img/cover-logo.jpg" alt="The gold cloth cover of Women by Nadia Lee Cohen, with the title in red script"><div class="sub">NADIA LEE COHEN · 2020</div><div class="tune">▶ PRESS NEXT TO TUNE IN</div></div>`;
+    content.innerHTML=`<div class="title-card" id="tc"><img src="img/cover-logo.jpg" alt="The gold cloth cover of Women by Nadia Lee Cohen, with the title in red script"><div class="sub">NADIA LEE COHEN · 2020</div><div class="by">BY JULIA MARAR</div><div class="tune">▶ PRESS NEXT TO TUNE IN</div></div>`;
     $('tc').onclick=()=>tune(1);
   }else if(c.plates){
     content.innerHTML=`<div class="plates">${c.plates.map(plateFig).join('')}</div>`;
